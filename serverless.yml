@@ -1,18 +1,19 @@
 org: udea2025sls
-service: hello-world
+service: calculadora-serverless
 
 provider:
   name: aws
   runtime: nodejs22.x
+  region: us-east-1
 
 functions:
-  hello-world:
-    handler: handler.name
+  operaciones:
+    handler: handler.operaciones
     events:
       - http:
-          path: hello
-          method: GET
-      - http:
-          path: name
-          method: POST
+          path: calcular
+          method: post
           cors: true
+
+plugins:
+  - serverless-offline

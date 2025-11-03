@@ -1,24 +1,33 @@
-const hello = async (event, context) => {
-    return {
-        "statusCode": 200,
-        "body": JSON.stringify({ 'message': 'Hola mundo - bienvenidos al curso de serverless framework en aws'})
-    }
-}
-
-const name = async (event, context) => {
+module.exports.operaciones = async (event) => {
   const body = typeof event.body === 'string' ? JSON.parse(event.body || '{}') : event.body || {};
-  const firstName = body?.firstName ?? 'Invitado';
-  const lastName = body?.lastName ?? 'Invitado';
+  const { operacion, a, b } = body;
+
+  let resultado;
+
+  switch (operacion) {
+    case 'suma':
+      resultado = a + b;
+      break;
+    case 'resta':
+      resultado = a - b;
+      break;
+    case 'multiplicacion':
+      resultado = a * b;
+      break;
+    case 'division':
+      resultado = b !== 0 ? a / b : 'Error: división por cero';
+      break;
+    default:
+      resultado = 'Operación no válida';
+  }
 
   return {
     statusCode: 200,
     body: JSON.stringify({
-      message: `Hola ${firstName} ${lastName}, bienvenidos al curso de serverless framework en aws`,
+      operacion,
+      a,
+      b,
+      resultado
     }),
   };
-};
-
-module.exports = {
-    hello,
-    name
 };
