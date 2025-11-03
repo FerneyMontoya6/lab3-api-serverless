@@ -1,0 +1,18 @@
+org: udea2025sls
+service: hello-world
+
+provider:
+  name: aws
+  runtime: nodejs22.x
+
+functions:
+  hello-world:
+    handler: handler.name
+    events:
+      - http:
+          path: hello
+          method: GET
+      - http:
+          path: name
+          method: POST
+          cors: true
